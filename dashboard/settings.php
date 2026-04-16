@@ -28,21 +28,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Settings - NewsCMS</title>
+    <title>Settings</title>
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 
 <div class="container">
     <header class="nav">
-        <div><a href="../index.php"><strong>📰 WordCMS</strong></a></div>
+        <div><a href="../index.php"><strong>R E A C H</strong></a></div>
         <div>
             <a href="dashboard.php">Dashboard</a> |
              |                <a href="#" onclick="showLogoutConfirm()">Logout (<?= htmlspecialchars($_SESSION['username']) ?>)</a>
         </div>
     </header>
 
-    <h1>Settings</h1>
+    <h1>S E T T I N G S</h1>
 
     <?php if ($success): ?>
         <p style="color: green;"><?= $success ?></p>
@@ -89,7 +89,7 @@ function closeLogoutConfirm() {
     -->
 
     <footer>
-        &copy; <?= date('Y') ?> WordCMS
+        &copy; <?= date('Y') ?> REACH
     </footer>
 </div>
 

@@ -22,7 +22,7 @@ $articles = $stmt->fetchAll();
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard - WordCMS</title>
+    <title>Dashboard - Reach</title>
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -30,18 +30,15 @@ $articles = $stmt->fetchAll();
 <div class="container">
 
     <header class="nav">
-        <div><a href="../index.php"><strong>📰 WordCMS</strong></a></div>
-        <div>
-            <span>Welcome, <?= htmlspecialchars($_SESSION['username']) ?></span> |
-            <a href="settings.php" style="margin-left: 15px;">⚙️</a>
-
-        </div>
+        <h1><strong> W o r d CMS</strong></h1>
+        <p><strong>Welcome, <?= htmlspecialchars($_SESSION['username']) ?></strong></p>
+        <a href="settings.php" style="margin-left: 15px;"><strong>|||</strong></a>
     </header>
 
     <h1>Your Dashboard</h1>
 
-    <a class="back-button" href="../index.php">← Back to Public Articles</a>
-    <a class="back-button" href="create.php" style="background-color: #28a745; margin-left: 10px;">+ Create Article</a>
+    <a class="back-button" href="../index.php">Back to Articles</a>
+    <a class="create-button" href="create.php">+ Create Article</a>
 
     <?php if (count($articles) === 0): ?>
         <p>You haven’t written any articles yet.</p>
@@ -57,14 +54,14 @@ $articles = $stmt->fetchAll();
                 </p>
                 <p><?= nl2br(htmlspecialchars($article['content'])) ?></p>
 
-                <a class="back-button" style="background-color:#007bff;" href="edit.php?id=<?= $article['id'] ?>">✏️ Edit</a>
-                <a class="back-button" style="background-color:#dc3545; margin-left:10px;" href="delete.php?id=<?= $article['id'] ?>" onclick="return confirm('Are you sure you want to delete this article?');">🗑️ Delete</a>
-            </div>
+                <a class="option-button"  href="edit.php?id=<?= $article['id'] ?>">Edit</a>
+                <a class="option-button"  href="delete.php?id=<?= $article['id'] ?>" onclick="return confirm('Are you sure you want to delete this article?');">Delete</a>
+            </div><br><br>
         <?php endforeach; ?>
     </div>
 
     <footer>
-        &copy; <?= date('Y') ?> WordCMS Dashboard.
+        &copy; <?= date('Y') ?> WordCMS By Jeremiah Klottey Mensah.
     </footer>
 
 </div>

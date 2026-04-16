@@ -1,0 +1,102 @@
+# Reach - Apache Configuration
+
+# Enable mod_rewrite
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /reach/
+    
+    # Redirect HTTP to HTTPS (uncomment when SSL is configured)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # Prevent access to sensitive files
+    RewriteRule ^(wordcms\.sql|dbconfig\.php|\.env)$ - [F,L]
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# Set proper MIME types
+<IfModule mod_mime.c>
+    AddType video/mp4 .mp4
+    AddType video/mpeg .mpeg .mpg
+    AddType video/quicktime .mov
+    AddType video/webm .webm
+    
+    AddType image/jpeg .jpg .jpeg
+    AddType image/png .png
+    AddType image/gif .gif
+    AddType image/webp .webp
+</IfModule>
+
+# Protect uploads directory from script execution
+<Directory "uploads">
+    <FilesMatch "\.(php|php3|php4|php5|phtml|shtml)$">
+        Deny from all
+    </FilesMatch>
+</Directory>
+
+# Set proper cache headers
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Images
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    
+    # Videos
+    ExpiresByType video/mp4 "access plus 2 months"
+    ExpiresByType video/mpeg "access plus 2 months"
+    ExpiresByType video/quicktime "access plus 2 months"
+    ExpiresByType video/webm "access plus 2 months"
+    
+    # CSS and JavaScript
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    
+    # Default
+    ExpiresDefault "access plus 2 days"
+</IfModule>
+
+# Enable gzip compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    # Prevent MIME sniffing
+    Header set X-Content-Type-Options "nosniff"
+    
+    # Enable XSS protection
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Prevent framing/clickjacking
+    Header set X-Frame-Options "SAMEORIGIN"
+    
+    # Disable old IE compatibility mode
+    Header set X-UA-Compatible "IE=edge"
+</IfModule>
+
+# Deny access to sensitive files
+<FilesMatch "\.(env|sql|swp|swo|bak|git|log)$">
+    Deny from all
+</FilesMatch>
+
+# Prevent hotlinking to images
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_REFERER} !^$
+    RewriteCond %{HTTP_REFERER} !^https?://(www\.)?yourdomain\.com [NC]
+    RewriteRule \.(jpg|jpeg|png|gif|webp|mp4|mpeg|mov|webm)$ - [NC,F,L]
+</IfModule>
+
+# Increase upload size limits (if needed)
+php_value upload_max_filesize 55M
+php_value post_max_size 55M
+php_value max_execution_time 300
